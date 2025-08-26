@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:gt="sap.ui.table">
+	<gt:Table id="table" visibleRowCount="6" class="sapUiSmallMargin" rows="{objectView>/aSummaryTable}" selectionMode="None">
+		<gt:toolbar>
+			<Toolbar>
+				<ToolbarSpacer/>
+				<Button icon="sap-icon://action-settings" press="" type="Emphasized"/>
+				<Button icon=" sap-icon://excel-attachment" press="" type="Accept"/>
+			</Toolbar>
+		</gt:toolbar>
+		<gt:columns>
+			<gt:Column width="15rem">
+				<Label text="{i18n>Step}" design="Bold" wrapping="true" textAlign="Center"/>
+				<gt:template>
+					<Text text="{objectView>oStep}"/>
+				</gt:template>
+			</gt:Column>
+			<gt:Column width="15rem">
+				<Label text="{i18n>Updated By}" design="Bold" wrapping="true" textAlign="Center"/>
+				<gt:template>
+					<Text text="{objectView>oUpdatedBy}"/>
+				</gt:template>
+			</gt:Column>
+			<gt:Column width="15rem">
+				<Label text="{i18n>Updated Date}" design="Bold" wrapping="true" textAlign="Center"/>
+				<gt:template>
+					<Text text="{objectView>oUpdatedDate}"/>
+				</gt:template>
+			</gt:Column>
+			<gt:Column width="15rem">
+				<Label text="{i18n>Brief Description}" design="Bold" wrapping="true" textAlign="Center"/>
+				<gt:template>
+					<Text text="{objectView>oBriefDescription}"/>
+				</gt:template>
+			</gt:Column>
+			<gt:Column width="15rem">
+				<Label text="{i18n>Attachment}" design="Bold" wrapping="true" textAlign="Center"/>
+				<gt:template>
+					<Link text="{objectView>oAttachment}" press="onPress"/>
+				</gt:template>
+			</gt:Column>
+		</gt:columns>
+	</gt:Table>
+</core:FragmentDefinition>

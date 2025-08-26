@@ -1,0 +1,303 @@
+<mvc:View xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:semantic="sap.f.semantic" xmlns:l="sap.ui.layout" xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:fb="sap.ui.comp.filterbar" xmlns:gt="sap.ui.table" controllerName="com.demo.slsdemoinc.controller.worklist">
+	<Page title="Incident Investigation" titleAlignment="Center">
+		<content>
+			<HeaderContainer id="headerContainer" scrollStep="200" showDividers="false">
+				<GenericTag text="Step 1-14" design="StatusIconHidden" status="Accept" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Information" emphasized="false" number="" unit=""/>
+				</GenericTag>
+				<GenericTag text="Step 2-" design="StatusIconHidden" status="Warning" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Warning" emphasized="false" number="1" unit=""/>
+				</GenericTag>
+				<GenericTag text="Committee" design="StatusIconHidden" status="Accept" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Information" emphasized="false" number="1" unit=""/>
+				</GenericTag>
+				<GenericTag text="Arb NRAB" design="StatusIconHidden" status="Error" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Information" emphasized="false" number="5" unit=""/>
+				</GenericTag>
+				<GenericTag text="Arb PLB" design="StatusIconHidden" status="Success" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Information" emphasized="false" number="3" unit=""/>
+				</GenericTag>
+				<GenericTag text="Closed" design="StatusIconHidden" status="Success" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Information" emphasized="false" number="19" unit=""/>
+				</GenericTag>
+			</HeaderContainer>
+			<fb:FilterBar id="filterbar" persistencyKey="myPersKey" showClearOnFB="true" clear="clearAllFilter" useToolbar="false" search="onFilterSearch" filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad" class="sapUiSmallMargin">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem name="Organization File No" label="Organization File No" groupName="Group1" visibleInFilterBar="true">
+						<fb:control>
+							<Input value="{worklistView>/no}" showValueHelp="true" valueHelpRequest="handleValueHelpFileNo"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name=" Property" label="Property" groupName="Group1" visibleInFilterBar="true">
+						<fb:control>
+							<Input value="{worklistView>/property}" showValueHelp="true" valueHelpRequest="handleValueHelpProperty"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Claim Date" label="Claim Date" groupName="Group1" visibleInFilterBar="true">
+						<fb:control>
+							<DatePicker displayFormat="dd-MM-yyyy" valueFormat="dd-MM-yyyy" value="{worklistView>/filterDate}"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Claim Ref. No" label="Claim Ref. No." groupName="Group1" visibleInFilterBar="true">
+						<fb:control>
+							<Input value="{worklistView>/filterClamNo}"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Subject" label="Subject" groupName="Group1" visibleInFilterBar="true">
+						<fb:control>
+							<Select forceSelection="false" selectedKey="{worklistView>/filterSub}">
+								<items>
+									<core:Item text="Termination of Seniority" key="Termination of Seniorit"/>
+									<core:Item text="Guarantees" key="Guarantees"/>
+									<core:Item text="Bereavement Leave" key="Bereavement Leave"/>
+									<core:Item text="Termination of Seniority" key="Termination of Seniority"/>
+								</items>
+							</Select>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Province/State" label="Province/State" groupName="Group1" visibleInFilterBar="true">
+						<fb:control>
+							<Input value="{worklistView>/ID}" showValueHelp="true" valueHelpRequest="handleValueHelp"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Employee ID" label="Employee ID" groupName="Group1" visibleInFilterBar="true">
+						<fb:control>
+							<Input value="{worklistView>/FilterEID}" showValueHelp="true" valueHelpRequest="handleValueHelpId"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Employee Name" label="Employee Name" groupName="Group1" visibleInFilterBar="true">
+						<fb:control>
+							<Input value="{worklistView>/FilterEmpNam}" showValueHelp="true" valueHelpRequest="handleValueHelpNam"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Status" label="Status" groupName="Group1" visibleInFilterBar="true">
+						<fb:control>
+							<Input value="{worklistView>/Filterstatus}" showValueHelp="true" valueHelpRequest="handleValueHelpStatus"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem name="Holder" label="Holder" groupName="Group1" visibleInFilterBar="true">
+						<fb:control>
+							<Input value="{worklistView>/FilterHolder}" showValueHelp="true" valueHelpRequest="handleValueHelpHolder"/>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+			<gt:Table id="table" visibleRowCount="5" rowSelectionChange="onclick" fixedColumnCount="1" selectionMode="MultiSelect" class="sapUiSmallMargin" rows="{worklistView>/GrievanceTable}">
+				<gt:toolbar>
+					<Toolbar>
+						<Title text="Tota Grivance(4)" titleStyle="h4"/>
+						<ToolbarSpacer/>
+						<Button icon="sap-icon://action-settings" press="" type="Emphasized"/>
+						<Button icon=" sap-icon://excel-attachment" press="" type="Accept"/>
+					</Toolbar>
+				</gt:toolbar>
+				<gt:columns>
+					<gt:Column width="10rem">
+						<Label text="{i18n>Claim Ref. No}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Link text="{worklistView>RefNo}" press="onPress"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="10rem">
+						<Label text="{i18n>Organization File No}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>OrgFileNo}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Country}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>Country}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Union}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text=""/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n> Property}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>Property}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Craft}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>Craft}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Current Step}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>CurentStep}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>OPS}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>Ops}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Clam Date}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>ClamDate}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Violation Date}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text=""/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Date Of Discipline Letter}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>DateoFDLet}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Province/State}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>ProvinceSt}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Location}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Employee Name}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>EmpName}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Employee ID}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>EmpId}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>CATS Timeslip No}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>CATS Declination Date}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Assignment}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Incident #}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Initiator}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>Initiator}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Assigned To Role}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>AssToRole}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Holder}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>Holder}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Status}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>Status}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Subject}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>Subject}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Article}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Org Clam $}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text=""/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Org Clam(Other than $ amount}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Infraction/Rule Violated}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Discipline Type}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Demerits}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Actual Days Assessed}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Deferred/Record}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Conference Date}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>Conference}"/>
+						</gt:template>
+					</gt:Column>
+					<gt:Column width="8rem">
+						<Label text="{i18n>Next Due Date}" design="Bold" wrapping="true" textAlign="Center"/>
+						<gt:template>
+							<Text text="{worklistView>IncidentStatus}"/>
+						</gt:template>
+					</gt:Column>
+				</gt:columns>
+			</gt:Table>
+		</content>
+	</Page>
+</mvc:View>

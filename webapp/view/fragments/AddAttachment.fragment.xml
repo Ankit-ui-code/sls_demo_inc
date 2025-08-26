@@ -1,0 +1,31 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:l="sap.ui.layout" xmlns:smartForm="sap.ui.comp.smartform" xmlns:upload="sap.m.upload">
+<Dialog title="Attachment" id="Attach">
+<l:VerticalLayout class="sapUiContentPadding" width="100%">
+<Label text="Document Name" required="true" labelFor="inputText"/>
+<Input id="DocumentName" placeholder="Max Character Limit Is 30"/>
+<Label text="Drscribe the file" required="true" labelFor="inputText"/>
+<TextArea id="Description" rows="5" width="98%" enabled="true"/>
+</l:VerticalLayout>
+<upload:UploadSet instantUpload="true" showIcons="true" uploadEnabled="true" terminationEnabled="true" fileTypes="txt,doc,png" maxFileNameLength="30" maxFileSize="200" mediaTypes="text/plain,application/msword,image/jpeg" uploadUrl="../../../../upload" items="{path: '/items', templateShareable: false}">
+<upload:items>
+<upload:UploadSetItem fileName="{fileName}" mediaType="{mediaType}" url="{url}" thumbnailUrl="{thumbnailUrl}" attributes="{path: 'attributes', templateShareable: false}" markers="{path: 'markers', templateShareable: false}" statuses="{path: 'statuses', templateShareable: false}" uploadState="{uploadState}">
+<upload:attributes>
+<ObjectAttribute title="{title}" text="{text}" active="{active}"/>
+</upload:attributes>
+<upload:markers>
+<ObjectMarker type="{type}" visibility="{visibility}"/>
+</upload:markers>
+<upload:statuses>
+<ObjectStatus title="{title}" text="{text}" state="{state}" icon="{icon}" active="{active}"/>
+</upload:statuses>
+</upload:UploadSetItem>
+</upload:items>
+</upload:UploadSet>
+<beginButton>
+<Button tooltip="Add" icon="sap-icon://sys-add" text="Add" type="Accept" press="onDialogAddArt"/>
+</beginButton>
+<endButton>
+<Button tooltip="Close" icon="sap-icon://decline" text="Close" type="Reject" press="onDialogAddArtClose"/>
+</endButton>
+</Dialog>
+</core:FragmentDefinition>

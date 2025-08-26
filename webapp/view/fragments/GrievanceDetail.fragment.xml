@@ -1,0 +1,312 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:gt="sap.ui.table">
+	<l:BlockLayout background="Dashboard">
+		<l:BlockLayoutRow>
+			<l:BlockLayoutCell >
+				<l:BlockLayout background="Dashboard">
+					<l:BlockLayoutRow>
+						<l:BlockLayoutCell >
+							<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+								adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+								singleContainerFullSize="false">
+								<f:content>
+									<Label text="Country" required="true"/>
+									<Select width="100%" forceSelection="false" selectedKey="" change="">
+										<core:Item text="US" key="1"/>
+										<core:Item text="Canada" key="2"/>
+									</Select>
+									<Label text="Union" required="true"/>
+									<Select width="100%" forceSelection="false" selectedKey="" change="">
+										<core:Item text="SMART TD" key="1"/>
+										<core:Item text="SMART TD H" key="2"/>
+										<core:Item text="SMART TD Y" key="3"/>
+										<core:Item text="BLET" key="4"/>
+									</Select>
+								</f:content>
+							</f:SimpleForm>
+						</l:BlockLayoutCell>
+						<l:BlockLayoutCell >
+							<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+								adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+								singleContainerFullSize="false">
+								<f:content>
+									<Label text="Property" required="true"/>
+									<Select width="100%" forceSelection="false" selectedKey="" change="">
+										<core:Item text="WC" key="1"/>
+										<core:Item text="IC" key="2"/>
+										<core:Item text="GTW" key="3"/>
+										<core:Item text="CRR" key="4"/>
+										<core:Item text="WC (Former EJE)" key="5"/>
+										<core:Item text="WC (Foemer DMIR)" key="6"/>
+									</Select>
+								</f:content>
+							</f:SimpleForm>
+						</l:BlockLayoutCell>
+					</l:BlockLayoutRow>
+				</l:BlockLayout>
+			</l:BlockLayoutCell>
+		</l:BlockLayoutRow>
+	</l:BlockLayout>
+	<l:BlockLayout background="Dashboard">
+		<l:BlockLayoutRow>
+			<l:BlockLayoutCell >
+				<f:SimpleForm id="SimpleFormToolbar" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+					labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="1" columnsM="1"
+					singleContainerFullSize="false">
+					<f:content>
+						<Label text="Subject Type" required="true"/>
+						<Select items="" width="70%" change="onChangeForm">
+							<items>
+								<core:Item text="Assignment-Regular" key=""/>
+								<core:Item text="Assignment-Relief/Extra" key="RestAll"/>
+								<core:Item text="Attending-Court/inquests" key=""/>
+								<core:Item text="Bereavement Leave" key=""/>
+								<core:Item text="Booking Rest" key=""/>
+								<core:Item text="Bullrtining of Assignment" key=""/>
+								<core:Item text="Calling: Available/not used" key=""/>
+								<core:Item text="Calling: Called/not used" key=""/>
+								<core:Item text="Calling: Senior Employee not called" key=""/>
+								<core:Item text="Classification of work" key=""/>
+								<core:Item text="Discipline Grievance" key="Discipline"/>
+							</items>
+						</Select>
+					</f:content>
+				</f:SimpleForm>
+			</l:BlockLayoutCell >
+		</l:BlockLayoutRow>
+	</l:BlockLayout>
+	<Panel headerText=" Claimant Information" expandable="true" expanded="true" class="sapUiResponsiveMargin" width="96%"
+		visible="{oGlobalModel>/panelDisciplineVisible2}">
+		<l:BlockLayout background="Dashboard">
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<Table id="idProductTable" inset="false">
+						<columns>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Grievant's Name(Last,First)" required="true"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Grievant's Employee ID"/>
+							</Column>
+							<Column minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+								<Text text="Dipartment"/>
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem>
+								<cells>
+									<Input value="{oGlobalModel>/aGrievant/Name}" valueState="{oGlobalModel>ValueStateName}" showValueHelp="true" valueHelpRequest="onPressName"/>
+									<Input value="{oGlobalModel>/aGrievant/Id}" showValueHelp="true"/>
+									<Input value="" editable="false"/>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+					<Toolbar/>
+					<Label text="Describe (if individual claimants haven't been added):"/>
+					<TextArea rows="6" width="100%" placeholder="Enter the description here"/>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+		</l:BlockLayout>
+	</Panel>
+	<Panel headerText=" Claim Details" expandable="true" expanded="true" class="sapUiResponsiveMargin" width="96%"
+		visible="{oGlobalModel>/panelDisciplineVisible2}">
+		<l:BlockLayout background="Dashboard">
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<l:BlockLayout background="Dashboard">
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell >
+								<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+									adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+									singleContainerFullSize="false">
+									<f:content>
+										<Label text="Claim Created By"/>
+										<Input value="{oGlobalModel>/aGrievant/clamcreated}" showValueHelp="true"/>
+										<Label text="Violation Date" required="true"/>
+										<DatePicker/>
+										<Label text="Location"/>
+										<Select width="100%" forceSelection="false" selectedKey="" change="">
+											<core:Item text="Battle Creek" key="1"/>
+											<core:Item text="Chicago" key="2"/>
+											<core:Item text="Detroit" key="3"/>
+											<core:Item text="Edwardsburg" key="4"/>
+											<core:Item text="Flat Rock" key="5"/>
+											<core:Item text="Flint" key="6"/>
+											<core:Item text="Hamtramck" key="7"/>
+											<core:Item text="Markham" key="8"/>
+											<core:Item text="Pontiac" key="9"/>
+											<core:Item text="Port Huron" key="10"/>
+										</Select>
+										<Label text="Recipient"/>
+										<Input value="" showValueHelp="true"/>
+									</f:content>
+								</f:SimpleForm>
+							</l:BlockLayoutCell>
+							<l:BlockLayoutCell >
+								<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+									adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+									singleContainerFullSize="false">
+									<f:content>
+										<Label text="Organizational File No"/>
+										<Input value=""/>
+									</f:content>
+								</f:SimpleForm>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+					</l:BlockLayout>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+		</l:BlockLayout>
+		<l:BlockLayout background="Dashboard">
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<Label text="Statement of Claim:"/>
+					<TextArea rows="6" width="100%" placeholder="Enter the description here"/>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+		</l:BlockLayout>
+		<l:BlockLayout background="Dashboard">
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<l:BlockLayout background="Dashboard">
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell >
+								<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+									adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+									singleContainerFullSize="false">
+									<f:content>
+										<Label text="Org Claim $"/>
+										<Input value=""/>
+									</f:content>
+								</f:SimpleForm>
+							</l:BlockLayoutCell>
+							<l:BlockLayoutCell >
+								<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+									adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+									singleContainerFullSize="false">
+									<f:content>
+										<Label text="Org Claim (Other than $ amount)"/>
+										<Input value=""/>
+									</f:content>
+								</f:SimpleForm>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+					</l:BlockLayout>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+		</l:BlockLayout>
+	</Panel>
+	<Panel headerText="Discipline Information" expandable="true" expanded="true" class="sapUiResponsiveMargin" width="96%"
+		visible="{oGlobalModel>/panelDisciplineVisible}">
+		<l:BlockLayout background="Dashboard">
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<f:SimpleForm id="SimpleFormToolbar4" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4"
+						labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="1" columnsM="1"
+						singleContainerFullSize="false">
+						<f:content>
+							<Label text="Demerits" required="true"/>
+							<RadioButtonGroup id="bydefalt2" columns="2" selectedIndex="-1">
+								<RadioButton groupName="" text="Yes"/>
+								<RadioButton groupName="" text="No"/>
+							</RadioButtonGroup>
+							<Label text="Incident Number"/>
+							<Input value="" width="50%" showValueHelp="true"/>
+							<Label text="Incident Type"/>
+							<Input value="" width="50%"/>
+							<Label text="Infraction Type"/>
+							<Input value="" width="50%"/>
+							<Label text="Start Date"/>
+							<Input value="" width="50%"/>
+							<Label text="Incident Date"/>
+							<Input value="" width="50%"/>
+							<Label text="Assessed Discipline"/>
+							<Input value="" width="50%"/>
+							<Label text="Specify Rules Violated"/>
+							<Input value="" width="50%"/>
+							<Label text="Violation Level"/>
+							<Input value="" width="50%"/>
+							<Label text="Investigation Date"/>
+							<Input value="" width="50%"/>
+							<Label text="Assessed Discipline Date"/>
+							<Input value="" width="50%"/>
+							<Label text="Discipline Start Date"/>
+							<Input value="" width="50%"/>
+							<Label text="Discipline End Date"/>
+							<Input value="" width="50%"/>
+							<Label text="Total Number of Days"/>
+							<Input value="" width="50%"/>
+							<Label text="Incident Number"/>
+							<Input value="" width="50%"/>
+							<Label text="Specify Rules Violated"/>
+							<Input value="" width="50%"/>
+							<Label text="Assessed Discipline"/>
+							<VBox>
+								<Input value="" width="50%"/>
+								<CheckBox text="Actual Days Assessed"/>
+								<CheckBox text="Defferred/Record"/>
+							</VBox>
+							<Label text="Description"/>
+							<TextArea rows="6" width="50%"/>
+						</f:content>
+					</f:SimpleForm>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+		</l:BlockLayout>
+	</Panel>
+	<Panel headerText=" Alleged CBA Article Violated (Optional)" expandable="true" expanded="true" class="sapUiResponsiveMargin" width="96%"
+		visible="{oGlobalModel>/panelDisciplineVisible}">
+		<l:BlockLayout background="Dashboard">
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<Toolbar>
+						<ToolbarSpacer></ToolbarSpacer>
+						<Button icon="sap-icon://add" type="Emphasized" press="onAdd"/>
+					</Toolbar>
+					<Table  inset="false" items="{oGlobalModel>/oArticleTable}">
+						<columns>
+							<Column width="12em">
+								<Text text="Article/Clause"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Article Title"/>
+							</Column>
+							<Column minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+								<Text text="Section Title"/>
+							</Column>
+							<Column minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+								<Text text="Sub Clause No"/>
+							</Column>
+							<Column hAlign="Center">
+								<Text text="Sub Sub Claus"/>
+							</Column>
+							<Column hAlign="Center">
+								<Text text="Sub Sub Sub Clause No"/>
+							</Column>
+							<Column hAlign="Center">
+								<Text text="Clause Description"/>
+							</Column>
+							<Column hAlign="Center">
+								<Text text=""/>
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem>
+								<cells>
+									<Text text="{oGlobalModel>aRticaltIttel}"/>
+									<Text text="{oGlobalModel>ArticalTitle}"/>
+									<Text text="{oGlobalModel>SectiuonTitle}"/>
+									<Text text="{oGlobalModel>SClausNo}"/>
+									<Text text="{oGlobalModel>SSClausNo}"/>
+									<Text text="{oGlobalModel>SSSClausNo}"/>
+									<Text text="{oGlobalModel>ClausDescription}"/>
+									<Button icon="sap-icon://delete" type="Reject" press=""/>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+		</l:BlockLayout>
+	</Panel>
+</core:FragmentDefinition>

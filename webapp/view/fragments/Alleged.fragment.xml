@@ -1,0 +1,73 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:smartForm="sap.ui.comp.smartform" xmlns:gt="sap.ui.table">
+<Dialog>
+<fb:FilterBar search="onSearch" showRestoreButton="false" showClearButton="true" clear="onFilterClear" showClearOnFB="true" showFilterConfiguration="true" filterContainerWidth="13rem">
+<fb:filterGroupItems>
+<fb:FilterGroupItem groupName="G1" name="A1" label="Article:" visibleInFilterBar="true">
+<fb:control>
+<Input id="" value="" width="100%"/>
+</fb:control>
+</fb:FilterGroupItem>
+</fb:filterGroupItems>
+</fb:FilterBar>
+<l:VerticalLayout class="sapUiContentPadding" width="100%">
+<gt:Table  inset="false" class="sapUiTinyMarginTop" selectionMode="MultiSelect" rows="{oGlobalModel>/aAddFragment}">
+<gt:columns>
+<gt:Column width="10rem">
+<Label text="{i18n>Article No}" design="Bold" wrapping="true" textAlign="Center"/>
+<gt:template>
+<Text text="{oGlobalModel>articalNo}"/>
+</gt:template>
+</gt:Column>
+<gt:Column>
+<Label text="{i18n>Article Tittle}" design="Bold" wrapping="true" textAlign="Center"/>
+<gt:template>
+<Text text="{oGlobalModel>aRticaltIttel}"/>
+</gt:template>
+</gt:Column>
+<gt:Column>
+<Label text="{i18n>Section No}" design="Bold" wrapping="true" textAlign="Center"/>
+<gt:template>
+<Text text="{oGlobalModel>sEectionNo}"/>
+</gt:template>
+</gt:Column>
+<gt:Column>
+<Label text="{i18n>Section Tittle}" design="Bold" wrapping="true" textAlign="Center"/>
+<gt:template>
+<Text text="{oGlobalModel>sEctiontIttle}"/>
+</gt:template>
+</gt:Column>
+<gt:Column>
+<Label text="{i18n>Sub Cause No}" design="Bold" wrapping="true" textAlign="Center"/>
+<gt:template>
+<Text text="{oGlobalModel>sUbClauseNo}"/>
+</gt:template>
+</gt:Column>
+<gt:Column>
+<Label text="{i18n>Sub-Sub Cause No}" design="Bold" wrapping="true" textAlign="Center"/>
+<gt:template>
+<Text text=""/>
+</gt:template>
+</gt:Column>
+<gt:Column>
+<Label text="{i18n>Sub-Sub-Sub Cause No}" design="Bold" wrapping="true" textAlign="Center"/>
+<gt:template>
+<Text text=""/>
+</gt:template>
+</gt:Column>
+<gt:Column>
+<Label text="{i18n>Clause Description}" design="Bold" wrapping="true" textAlign="Center"/>
+<gt:template>
+<Text text="{oGlobalModel>cLauseDescription}"/>
+</gt:template>
+</gt:Column>
+</gt:columns>
+</gt:Table>
+</l:VerticalLayout>
+<beginButton>
+<Button tooltip="Add" icon="sap-icon://crm-service-manager" text="Submit" type="Accept" press="onDialogAddArt2"/>
+</beginButton>
+<endButton>
+<Button tooltip="Close" icon="sap-icon://cancel" text="Cancel" type="Reject" press="onDialogAddArtClose2"/>
+</endButton>
+</Dialog>
+</core:FragmentDefinition>

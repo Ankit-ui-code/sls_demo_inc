@@ -1,0 +1,52 @@
+<mvc:View controllerName="com.demo.slsdemoinc.controller.Object" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:semantic="sap.f.semantic" xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+	<Page title="Open Record" titleAlignment="Center">
+			<content>
+			<HeaderContainer id="headerContainer" scrollStep="200" showDividers="false">
+				<GenericTag text="Organization File No" design="StatusIconHidden" status="Information" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Information" emphasized="false" number="FL08-D-1008" unit=""/>
+				</GenericTag>
+				<GenericTag text="Clamant" design="StatusIconHidden" status="Warning" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Error" emphasized="false" number="{oGlobalModel>/aReportedBy}" unit=""/>
+				</GenericTag>
+				<GenericTag text="Subject" design="StatusIconHidden" status="Success" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Accep" emphasized="false" number="{oGlobalModel>/aIncidentType}" unit=""/>
+				</GenericTag>
+				<GenericTag text="Clam Date" design="StatusIconHidden" status="Information" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Success" emphasized="false" number="{oGlobalModel>/aStatus}" unit=""/>
+				</GenericTag>
+				<GenericTag text="Holder" design="StatusIconHidden" status="Error" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Warning" emphasized="false" number="{oGlobalModel>/aUpdateOn}" unit=""/>
+				</GenericTag>
+				<GenericTag text="Current Step " design="StatusIconHidden" status="Information" class="genericTag sapUiTinyMarginBeginEnd">
+					<ObjectNumber state="Information" emphasized="false" number="{oGlobalModel>/aWarning}" unit=""/>
+				</GenericTag>
+				<GenericTag text="Current Step Deadline" design="StatusIconHidden" status="Information" class="genericTag">
+					<ObjectNumber state="Information" emphasized="false" number="Assigned To" unit=""/>
+				</GenericTag>
+					<GenericTag text="Clam/Grievance No" design="StatusIconHidden" status="Information" class="genericTag">
+					<ObjectNumber state="Information" emphasized="false" number="Assigned To" unit=""/>
+				</GenericTag>
+			</HeaderContainer>
+			<IconTabBar select="onTabSelect" selectedKey="{objectView>/sSelectedKey}">
+				<items>
+					<IconTabFilter key="1" icon="sap-icon://action" iconColor="Positive" text="Summary" design="Horizontal">
+						<core:Fragment fragmentName="com.demo.slsdemoinc.view.fragments.Summary" type="XML"/>
+					</IconTabFilter>
+					<IconTabFilter key="2" icon="sap-icon://process" iconColor="Critical" text="Processing" design="Horizontal">
+						<core:Fragment fragmentName="com.demo.slsdemoinc.view.fragments.Processing" type="XML"/>
+					</IconTabFilter>
+					<IconTabFilter key="3" icon="sap-icon://notes" iconColor="Negative" text="Grievance Details" design="Horizontal">
+						<core:Fragment fragmentName="com.demo.slsdemoinc.view.fragments.GrievanceDetail" type="XML"/>
+					</IconTabFilter>
+					<!--<IconTabFilter key="4" icon="sap-icon://notes" iconColor="Information" text="Notes" design="Horizontal">-->
+					<!--	<core:Fragment fragmentName="Project.MunicipalCompanies.view.fragments.Notes" type="XML"/>-->
+					<!--</IconTabFilter>-->
+					<!--<IconTabFilter key="5" icon="sap-icon://attachment" iconColor="Neutral" text="Attachment" design="Horizontal">-->
+					<!--	<core:Fragment fragmentName="Project.MunicipalCompanies.view.fragments.Attachment" type="XML"/>-->
+					<!--</IconTabFilter>-->
+				</items>
+			</IconTabBar>
+		</content>
+			</Page>
+	</mvc:View>

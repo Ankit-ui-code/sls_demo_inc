@@ -1,0 +1,159 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:gt="sap.ui.table">
+	<Panel headerText="Grievance Resolution" expandable="true" expanded="true">
+		<l:BlockLayout background="Dashboard">
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<f:Form id="idDecision" editable="true">
+						<f:layout>
+							<f:ColumnLayout columnsM="2" columnsL="2" columnsXL="3"/>
+						</f:layout>
+						<f:formContainers>
+							<f:FormContainer>
+								<f:formElements>
+									<f:FormElement label="Grievance Step">
+										<f:fields>
+											<Input value="" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+								</f:formElements>
+							</f:FormContainer>
+						</f:formContainers>
+					</f:Form>
+				</l:BlockLayoutCell>
+				<l:BlockLayoutCell >
+					<f:Form id="" editable="true">
+						<f:layout>
+							<f:ColumnLayout columnsM="2" columnsL="2" columnsXL="3"/>
+						</f:layout>
+						<f:formContainers>
+							<f:FormContainer>
+								<f:formElements>
+									<f:FormElement label="Current Holder">
+										<f:fields>
+											<Input value="" editable="false"/>
+										</f:fields>
+									</f:FormElement>
+								</f:formElements>
+							</f:FormContainer>
+						</f:formContainers>
+					</f:Form>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<l:VerticalLayout id="idVerticalLayout" class="sapUiContentPadding" width="100%">
+						<Toolbar >
+							<Label text="Select Template:" labelFor="idSelect" class="sapUiSmallMarginEnd"/>
+							<Select id="idSelect" change="handleSelect" forceSelection="false">
+								<core:Item key="TinyMCE6" text="RichTextEditor with TinyMCE6"/>
+								<core:Item key="TinyMCE5" text="RichTextEditor with TinyMCE5"/>
+							</Select>
+						</Toolbar>
+					</l:VerticalLayout>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<gt:Table visibleRowCount="3" id="Blank" class="sapUiSmallMargin" rows="{oGlobalModel>/Objects}" selectionMode="None">
+						<gt:toolbar>
+							<Toolbar>
+								<Title text="Supporting Documents/ Records Requested:" titleStyle="h5"/>
+								<ToolbarSpacer/>
+								<Button icon="sap-icon://add" text="Add Attachment" press="OnAddAttachment" type="Emphasized"/>
+							</Toolbar>
+						</gt:toolbar>
+						<gt:columns>
+							<gt:Column width="">
+								<Label text="{i18n>Document Name}" design="Bold" wrapping="true"/>
+								<gt:template>
+									<Link text="{oGlobalModel>aDocumentName}" press=""/>
+								</gt:template>
+							</gt:Column>
+							<gt:Column width="">
+								<Label text="{i18n>Describe the file}" design="Bold" wrapping="true"/>
+								<gt:template>
+									<Text text="{oGlobalModel>aDescribeFile}"/>
+								</gt:template>
+							</gt:Column>
+						</gt:columns>
+					</gt:Table>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+		</l:BlockLayout>
+	</Panel>
+	<Panel headerText="Company Response" expandable="true" expanded="true">
+		<l:BlockLayout background="Dashboard">
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<l:BlockLayout background="Dashboard">
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell >
+								<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+									adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+									singleContainerFullSize="false">
+									<f:content>
+										<Label text="Company Response"/>
+										<Input value="{oGlobalModel>/oCompanyResponse/aComResp}" editable="false"/>
+										<Label text="Respondent Name"/>
+										<Input value="{oGlobalModel>/oCompanyResponse/aRespondedName}" editable="false"/>
+									</f:content>
+								</f:SimpleForm>
+							</l:BlockLayoutCell>
+							<l:BlockLayoutCell >
+								<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+									adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+									singleContainerFullSize="false">
+									<f:content>
+										<Label text="Company Response Date"/>
+										<Input value="{oGlobalModel>/oCompanyResponse/aComResDate}" editable="false"/>
+										<Label text="Responding on behalf of"/>
+										<Input value="" editable="false"/>
+									</f:content>
+								</f:SimpleForm>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+					</l:BlockLayout>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+		</l:BlockLayout>
+	</Panel>
+	<Panel headerText="Union Response" expandable="true" expanded="true">
+		<l:BlockLayout background="Dashboard">
+			<l:BlockLayoutRow>
+				<l:BlockLayoutCell >
+					<l:BlockLayout background="Dashboard">
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell >
+								<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+									adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+									singleContainerFullSize="false">
+									<f:content>
+										<Label text="Respondent"/>
+										<Input value="" valueHelpOnly="true" showValueHelp="true"/>
+										<Label text="Union Official Submitting Claim"/>
+										<Input value="" editable="false"/>
+									</f:content>
+								</f:SimpleForm>
+							</l:BlockLayoutCell>
+							<l:BlockLayoutCell >
+								<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+									adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2"
+									singleContainerFullSize="false">
+									<f:content>
+										<Label text="Action Date"/>
+										<DatePicker placeholder="MMM-dd-yyy"/>
+										<Label text="Submit Response to"/>
+										<Input value="{oGlobalModel>/oCompanyResponse/aSubReTo}" editable="true" valueHelpOnly="true" showValueHelp="true"/>
+									</f:content>
+								</f:SimpleForm>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+					</l:BlockLayout>
+					<Label text="Statement:" design="Bold"/>
+					<TextArea rows="4" width="100%"/>
+					<Button icon="sap-icon://add" text="Add Attachment" press="" type="Accept"/>
+				</l:BlockLayoutCell>
+			</l:BlockLayoutRow>
+		</l:BlockLayout>
+	</Panel>
+</core:FragmentDefinition>
